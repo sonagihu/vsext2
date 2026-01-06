@@ -1,0 +1,151 @@
+{
+  "name": "bxcm-vscode",
+  "displayName": "BXCM VS Code",
+  "description": "Java code inspection tool for development environment",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:java",
+    "workspaceContains:**/*.java"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bxcm.runInspection",
+        "title": "Run Code Inspection",
+        "category": "BXCM"
+      },
+      {
+        "command": "bxcm.showInspectionView",
+        "title": "Show Inspection Results",
+        "category": "BXCM"
+      },
+      {
+        "command": "bxcm.openSettings",
+        "title": "Open Inspection Settings",
+        "category": "BXCM"
+      },
+      {
+        "command": "bxcm.serviceWizard",
+        "title": "Service Wizard",
+        "category": "BXCM"
+      },
+      {
+        "command": "bxcm.showActions",
+        "title": "Show Actions"
+      },
+      {
+        "command": "bxcm.newDbio",
+        "title": "New DBIO",
+        "category": "BXCM"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "bxcm.runInspection",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "bxcm.showInspectionView",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "bxcm.openSettings"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "bxcm.runInspection",
+          "when": "view == bxcm.inspectionView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bxcm-sidebar",
+          "title": "BXCM",
+          "icon": "$(checklist)"
+        }
+      ]
+    },
+    "views": {
+      "bxcm-sidebar": [
+        {
+          "id": "bxcm.inspectionView",
+          "name": "Code Inspection Results"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "bxcm.dbioEditor",
+        "displayName": "DBIO Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.dbio"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "BXCM Code Inspection",
+      "properties": {
+        "bxcm.inspection.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic code inspection"
+        },
+        "bxcm.inspection.rules": {
+          "type": "object",
+          "default": {
+            "prohibitedStrings": [
+              "sonagii"
+            ]
+          },
+          "description": "Inspection rules configuration. Add prohibited strings to the prohibitedStrings array.",
+          "editPresentation": "multilineText"
+        },
+        "bxcm.inspection.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run inspection when saving Java files"
+        },
+        "bxcm.inspection.scanOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run inspection when opening Java files"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "better-sqlite3": "^12.5.0"
+  }
+}

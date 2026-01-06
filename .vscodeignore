@@ -1,0 +1,6 @@
+.vscode-test/
+out/
+node_modules/
+*.vsix
+.vscode-test-web/
+src/**/*.js
